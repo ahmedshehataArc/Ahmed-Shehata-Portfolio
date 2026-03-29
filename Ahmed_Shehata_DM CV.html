@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed M. Shehata — Design Manager | PMC</title>
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --navy:#1B2E4B; --navy-dark:#0f1e33;
+  --gold:#C9A84C; --gold-light:#e8c96a;
+  --white:#FFFFFF; --grey-bg:#F0F4F8;
+  --grey-mid:#6B8299; --text-dark:#1A1A1A;
+  --blue-mid:#2E5F8A; --green:#2E7D52;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:var(--grey-bg);
+  color:var(--text-dark);
+  line-height:1.6;
+}
+
+/* ── NAVIGATION ── */
+nav {
+  position:fixed; top:0; left:0; right:0;
+  z-index:1000;
+  background:rgba(11,18,32,0.97);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--gold);
+  padding:0 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  height:58px;
+}
+.nav-logo { font-size:.95rem; font-weight:700; color:var(--white); }
+.nav-logo span { color:var(--gold); }
+.nav-links { display:flex; gap:4px; list-style:none; }
+.nav-links a {
+  color:#ccd6e8; text-decoration:none;
+  font-size:.72rem; font-weight:500;
+  padding:5px 10px; border-radius:4px;
+  transition:all .3s; text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.nav-links a:hover { color:var(--gold); background:rgba(201,168,76,.1); }
+.nav-cta {
+  background:var(--gold) !important;
+  color:var(--navy) !important;
+  font-weight:700 !important;
+}
+
+/* ── SECTIONS ── */
+.section {
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:80px 40px 60px;
+}
+.section-inner { width:100%; max-width:1200px; }
+
+/* ── SECTION HEADERS ── */
+.section-header { text-align:center; margin-bottom:50px; }
+.section-label {
+  display:inline-block; font-size:.68rem; font-weight:700;
+  color:var(--gold); letter-spacing:3px;
+  text-transform:uppercase; margin-bottom:10px; display:block;
+}
+.section-title { font-size:2rem; font-weight:800; color:var(--navy); line-height:1.2; }
+.section-title span { color:var(--gold); }
+.section-title.white { color:var(--white); }
+.section-line {
+  width:60px; height:3px; background:var(--gold);
+  margin:14px auto 0; border-radius:2px;
+}
+
+/* ── HERO ── */
+#hero {
+  background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 60%,#1e3a5f 100%);
+  position:relative; overflow:hidden; min-height:100vh;
+}
+.hero-content {
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1fr 260px;
+  gap:50px; align-items:center;
+  width:100%; max-width:1200px;
+}
+.hero-tag {
+  display:inline-block;
+  background:rgba(201,168,76,.15);
+  border:1px solid rgba(201,168,76,.4);
+  color:var(--gold); font-size:.7rem; font-weight:700;
+  padding:5px 14px; border-radius:20px;
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:18px;
+}
+.hero-name {
+  font-size:3.6rem; font-weight:800; color:var(--white);
+  line-height:1.05; letter-spacing:-1px; margin-bottom:10px;
+}
+.hero-name span { color:var(--gold); }
+.hero-title {
+  font-size:1rem; color:rgba(255,255,255,.75);
+  margin-bottom:5px; letter-spacing:.4px;
+}
+.hero-title strong { color:var(--gold); font-weight:600; }
+.hero-divider {
+  width:70px; height:3px; background:var(--gold);
+  margin:20px 0; border-radius:2px;
+}
+.hero-summary {
+  font-size:.95rem; color:rgba(255,255,255,.8);
+  max-width:600px; line-height:1.75; margin-bottom:20px;
+}
+
+/* PMC ROLE BOX — NEW */
+.pmc-role-box {
+  background:rgba(201,168,76,.1);
+  border:1px solid rgba(201,168,76,.35);
+  border-radius:10px; padding:16px 20px;
+  margin-bottom:28px; max-width:600px;
+}
+.pmc-role-label {
+  font-size:.65rem; font-weight:700; color:var(--gold);
+  text-transform:uppercase; letter-spacing:2px; margin-bottom:10px;
+}
+.pmc-role-items {
+  display:grid; grid-template-columns:1fr 1fr; gap:6px;
+}
+.pmc-role-item {
+  font-size:.78rem; color:rgba(255,255,255,.85);
+  display:flex; align-items:center; gap:6px;
+}
+.pmc-role-item::before {
+  content:'▸'; color:var(--gold); font-size:.65rem; flex-shrink:0;
+}
+
+.hero-buttons { display:flex; gap:12px; flex-wrap:wrap; }
+.btn {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:12px 22px; border-radius:6px;
+  font-size:.82rem; font-weight:600;
+  text-decoration:none; transition:all .3s;
+  cursor:pointer; border:none;
+}
+.btn-gold { background:var(--gold); color:var(--navy); }
+.btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+.btn-outline {
+  background:transparent; color:var(--white);
+  border:1.5px solid rgba(255,255,255,.3);
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+
+.hero-right {
+  display:flex; flex-direction:column; align-items:center; gap:16px;
+}
+.hero-photo {
+  width:200px; height:200px; border-radius:50%;
+  background:linear-gradient(135deg,var(--blue-mid),var(--navy-dark));
+  border:4px solid var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-size:4.5rem; color:var(--gold);
+  box-shadow:0 0 0 8px rgba(201,168,76,.1);
+  overflow:hidden;
+}
+.hero-photo img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.hero-chips { display:flex; flex-direction:column; gap:7px; width:210px; }
+.chip {
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:6px; padding:6px 10px;
+  font-size:.7rem; color:rgba(255,255,255,.8);
+  text-align:center;
+}
+.chip a { color:var(--gold); text-decoration:none; font-weight:600; }
+.chip strong { color:var(--gold); }
+
+.scroll-ind {
+  position:absolute; bottom:25px; left:50%;
+  transform:translateX(-50%);
+  color:rgba(255,255,255,.35); font-size:.68rem;
+  text-transform:uppercase; letter-spacing:1px;
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  animation:bob 2s infinite;
+}
+@keyframes bob {
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(7px)}
+}
+
+/* ── METRICS ── */
+#metrics { background:var(--grey-bg); }
+.metrics-grid {
+  display:grid; grid-template-columns:repeat(5,1fr);
+  gap:18px; margin-bottom:24px;
+}
+.metric-card {
+  background:var(--white); border-radius:12px;
+  padding:28px 16px; text-align:center;
+  box-shadow:0 4px 20px rgba(27,46,75,.08);
+  border-top:4px solid var(--gold);
+  transition:transform .3s,box-shadow .3s;
+}
+.metric-card:hover { transform:translateY(-5px); box-shadow:0 12px 30px rgba(27,46,75,.14); }
+.metric-num { font-size:2.2rem; font-weight:800; color:var(--navy); display:block; line-height:1; margin-bottom:7px; }
+.metric-lbl { font-size:.68rem; color:var(--grey-mid); font-weight:500; text-transform:uppercase; letter-spacing:.8px; line-height:1.4; }
+.sectors-bar {
+  background:var(--navy); border-radius:12px;
+  padding:20px 28px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+}
+.sectors-lbl { font-size:.68rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; white-space:nowrap; }
+.sector-tag {
+  background:rgba(201,168,76,.15); border:1px solid rgba(201,168,76,.3);
+  color:rgba(255,255,255,.9); font-size:.78rem;
+  padding:4px 12px; border-radius:20px; font-weight:500;
+}
+
+/* ── TIMELINE ── */
+#timeline { background:var(--navy); position:relative; overflow:hidden; }
+.tl-header { text-align:center; margin-bottom:55px; position:relative; z-index:2; }
+.tl-wrapper { position:relative; z-index:2; }
+.tl-line {
+  position:absolute; left:50%; top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,.15));
+  transform:translateX(-50%);
+}
+.tl-items { display:flex; flex-direction:column; }
+.tl-item {
+  display:grid; grid-template-columns:1fr 64px 1fr;
+  align-items:center; margin-bottom:26px;
+}
+.tl-dot-col { display:flex; justify-content:center; position:relative; z-index:3; }
+.tl-dot {
+  width:50px; height:50px; border-radius:50%;
+  background:var(--gold); border:4px solid var(--navy);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; box-shadow:0 0 0 4px rgba(201,168,76,.2);
+}
+.tl-dot.now {
+  width:60px; height:60px;
+  box-shadow:0 0 0 6px rgba(201,168,76,.25),0 0 25px rgba(201,168,76,.35);
+}
+.tl-card {
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px; padding:18px 20px; transition:all .3s;
+}
+.tl-card:hover { background:rgba(255,255,255,.09); border-color:rgba(201,168,76,.4); }
+.tl-card.current { background:rgba(201,168,76,.12); border:2px solid var(--gold); }
+.tl-year { font-size:.68rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; margin-bottom:3px; }
+.tl-co { font-size:.95rem; font-weight:700; color:var(--white); margin-bottom:2px; }
+.tl-role { font-size:.76rem; color:rgba(255,255,255,.6); margin-bottom:5px; }
+.tl-proj { font-size:.75rem; color:var(--gold); font-weight:500; }
+.tl-val {
+  display:inline-block; margin-top:5px;
+  background:rgba(201,168,76,.15); border:1px solid rgba(201,168,76,.3);
+  color:var(--gold); font-size:.68rem; font-weight:700;
+  padding:2px 9px; border-radius:12px;
+}
+
+/* ── PROJECTS OVERVIEW ── */
+#projects { background:var(--grey-bg); }
+.proj-grid {
+  display:grid; grid-template-columns:1.3fr 1fr 1fr;
+  gap:22px; margin-bottom:22px;
+}
+.proj-card {
+  border-radius:16px; padding:28px 24px;
+  position:relative; overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.proj-card:hover { transform:translateY(-7px); box-shadow:0 18px 45px rgba(0,0,0,.2); }
+.proj-card.c-navy { background:linear-gradient(145deg,var(--navy),var(--navy-dark)); color:var(--white); }
+.proj-card.c-blue { background:linear-gradient(145deg,var(--blue-mid),#1e4a6e); color:var(--white); }
+.proj-card.c-gold { background:linear-gradient(145deg,var(--gold),#a8872a); color:var(--navy); }
+.proj-card.c-green { background:linear-gradient(145deg,var(--green),#1a5c38); color:var(--white); }
+.proj-icon { font-size:2.2rem; margin-bottom:14px; display:block; }
+.proj-name { font-size:.98rem; font-weight:800; margin-bottom:4px; line-height:1.3; text-transform:uppercase; }
+.proj-val { font-size:1.7rem; font-weight:900; margin:7px 0; line-height:1; }
+.proj-val.gold { color:var(--gold); }
+.proj-val.navy { color:var(--navy); }
+.proj-client { font-size:.75rem; opacity:.75; margin-bottom:10px; }
+.proj-div { height:1px; background:rgba(255,255,255,.2); margin:12px 0; }
+.proj-div.dk { background:rgba(27,46,75,.2); }
+.proj-detail { font-size:.76rem; opacity:.85; line-height:1.7; }
+.proj-badge {
+  display:inline-block; margin-top:10px;
+  background:rgba(255,255,255,.15); padding:3px 11px;
+  border-radius:20px; font-size:.68rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.8px;
+}
+.proj-badge.dk { background:rgba(27,46,75,.15); }
+.also-bar {
+  background:var(--navy); border-radius:12px;
+  padding:16px 26px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.also-lbl { font-size:.68rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; white-space:nowrap; }
+.also-item { font-size:.78rem; color:rgba(255,255,255,.75); display:flex; align-items:center; gap:5px; }
+.also-dot { width:5px; height:5px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+
+/* ── EXPERTISE ── */
+#expertise { background:var(--navy); }
+.exp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.exp-card {
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px; padding:24px 20px;
+  transition:all .3s; position:relative; overflow:hidden;
+}
+.exp-card::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:3px; background:var(--gold);
+  transform:scaleX(0); transition:transform .3s;
+}
+.exp-card:hover { background:rgba(255,255,255,.09); border-color:rgba(201,168,76,.3); transform:translateY(-4px); }
+.exp-card:hover::before { transform:scaleX(1); }
+.exp-icon { font-size:1.7rem; margin-bottom:12px; display:block; }
+.exp-title { font-size:.85rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+.exp-list { list-style:none; display:flex; flex-direction:column; gap:5px; }
+.exp-list li { font-size:.77rem; color:rgba(255,255,255,.7); display:flex; align-items:flex-start; gap:7px; line-height:1.4; }
+.exp-list li::before { content:'▸'; color:var(--gold); font-size:.65rem; flex-shrink:0; margin-top:2px; }
+
+/* ── DEEP DIVES ── */
+.deep-dive-section { padding:80px 40px 60px; }
+.deep-dive-section.bg-grey { background:var(--grey-bg); }
+.deep-dive-section.bg-navy { background:var(--navy); }
+.deep-dive-section.bg-dark { background:var(--navy-dark); }
+
+.dd-grid { display:grid; grid-template-columns:320px 1fr; gap:28px; align-items:start; margin-top:40px; }
+.dd-grid.reverse { grid-template-columns:1fr 320px; }
+
+.dd-left {
+  border-radius:16px; padding:28px 24px; color:var(--white);
+  position:sticky; top:80px;
+}
+.dd-left.navy { background:var(--navy); }
+.dd-left.blue { background:var(--blue-mid); }
+.dd-left.gold-panel { background:linear-gradient(145deg,#b8922a,#8a6d1e); }
+.dd-left.green { background:var(--green); }
+
+.dd-company-badge {
+  display:inline-block; margin-bottom:10px;
+  background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25);
+  color:var(--white); font-size:.65rem; font-weight:700;
+  padding:4px 10px; border-radius:4px;
+  text-transform:uppercase; letter-spacing:1.5px;
+}
+.dd-proj-label { font-size:.65rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; margin-bottom:5px; }
+.dd-proj-label.white { color:rgba(255,255,255,.7); }
+.dd-proj-name { font-size:1.05rem; font-weight:800; color:var(--white); line-height:1.3; margin-bottom:4px; }
+.dd-val { font-size:1.8rem; font-weight:900; color:var(--gold); margin:8px 0 3px; }
+.dd-val.white { color:var(--white); }
+.dd-client { font-size:.75rem; color:rgba(255,255,255,.6); margin-bottom:18px; }
+.dd-divider { height:1px; background:rgba(255,255,255,.12); margin:16px 0; }
+
+.dd-scope-title { font-size:.65rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; margin-bottom:10px; }
+.dd-scope-title.white { color:rgba(255,255,255,.7); }
+.dd-scope-item { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.dd-scope-dot { width:5px; height:5px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+.dd-scope-dot.white { background:rgba(255,255,255,.6); }
+.dd-scope-text { font-size:.77rem; color:rgba(255,255,255,.8); }
+
+.dd-right { display:flex; flex-direction:column; gap:18px; }
+
+/* PMC ROLE HIGHLIGHT BOX */
+.pmc-highlight {
+  background:linear-gradient(135deg,var(--navy),#1e3a5f);
+  border:2px solid var(--gold);
+  border-radius:14px; padding:24px 26px;
+}
+.pmc-highlight.gold-bg {
+  background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.05));
+  border-color:var(--gold);
+}
+.pmc-h-label {
+  font-size:.65rem; font-weight:700; color:var(--gold);
+  text-transform:uppercase; letter-spacing:2px; margin-bottom:12px;
+  display:flex; align-items:center; gap:8px;
+}
+.pmc-h-label::before {
+  content:''; display:block; width:20px; height:2px; background:var(--gold);
+}
+.pmc-h-title { font-size:1rem; font-weight:700; color:var(--white); margin-bottom:8px; }
+.pmc-h-sub { font-size:.8rem; color:rgba(255,255,255,.65); margin-bottom:16px; line-height:1.5; }
+.pmc-h-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.pmc-h-item {
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  border-radius:8px; padding:10px 12px;
+}
+.pmc-h-item-icon { font-size:.9rem; margin-bottom:4px; }
+.pmc-h-item-text { font-size:.75rem; color:rgba(255,255,255,.8); line-height:1.4; }
+.pmc-h-item-text strong { color:var(--gold); display:block; font-size:.68rem; text-transform:uppercase; letter-spacing:.8px; margin-bottom:2px; }
+
+/* ACHIEVEMENT CARDS */
+.ach-card {
+  background:var(--white); border-radius:12px;
+  padding:20px 22px; display:flex; gap:16px; align-items:flex-start;
+  box-shadow:0 4px 15px rgba(27,46,75,.08);
+  border-left:4px solid var(--gold); transition:transform .3s;
+}
+.ach-card:hover { transform:translateX(5px); }
+.ach-card.navy-card { background:rgba(255,255,255,.06); border-left-color:var(--gold); }
+.ach-star { font-size:1.4rem; flex-shrink:0; margin-top:2px; }
+.ach-num { font-size:1.4rem; font-weight:900; color:var(--navy); line-height:1; display:block; margin-bottom:3px; }
+.ach-num.white { color:var(--white); }
+.ach-desc { font-size:.8rem; color:#444; line-height:1.5; }
+.ach-desc.light { color:rgba(255,255,255,.75); }
+
+/* PACKAGE CARDS */
+.pkg-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.pkg-card {
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px; padding:16px;
+  border-top:3px solid var(--gold);
+}
+.pkg-card.active { border-top-color:var(--gold-light); background:rgba(201,168,76,.1); }
+.pkg-name { font-size:.82rem; font-weight:700; color:var(--white); margin-bottom:4px; }
+.pkg-status {
+  display:inline-block; font-size:.62rem; font-weight:700;
+  padding:2px 8px; border-radius:10px; margin-bottom:8px;
+  text-transform:uppercase; letter-spacing:.8px;
+}
+.pkg-status.live { background:rgba(201,168,76,.25); color:var(--gold); }
+.pkg-status.progress { background:rgba(46,95,138,.4); color:#7eb8e8; }
+.pkg-detail { font-size:.73rem; color:rgba(255,255,255,.65); line-height:1.5; }
+
+/* ROLE BOX */
+.role-box { background:var(--navy); border-radius:12px; padding:20px 22px; }
+.role-box.light { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
+.role-title { font-size:.65rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; margin-bottom:10px; }
+.role-text { font-size:.8rem; color:rgba(255,255,255,.8); line-height:1.6; }
+.disc-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.disc-tag {
+  background:rgba(201,168,76,.15); border:1px solid rgba(201,168,76,.3);
+  color:var(--gold); font-size:.7rem; padding:3px 11px;
+  border-radius:20px; font-weight:500;
+}
+
+/* CREDENTIALS */
+#credentials { background:var(--navy); }
+.cred-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; }
+.cert-cards { display:flex; flex-direction:column; gap:14px; }
+.cert-card {
+  background:rgba(255,255,255,.05); border:1px solid rgba(201,168,76,.2);
+  border-radius:10px; padding:14px 16px;
+  display:flex; gap:12px; align-items:flex-start; transition:all .3s;
+}
+.cert-card:hover { background:rgba(201,168,76,.08); border-color:var(--gold); }
+.cert-badge {
+  background:var(--gold); color:var(--navy);
+  font-size:.68rem; font-weight:900; padding:5px 7px;
+  border-radius:6px; text-align:center; min-width:42px;
+}
+.cert-name { font-size:.82rem; font-weight:700; color:var(--white); margin-bottom:2px; }
+.cert-det { font-size:.72rem; color:rgba(255,255,255,.5); line-height:1.4; }
+.edu-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:22px; }
+.edu-deg { font-size:.88rem; font-weight:700; color:var(--white); margin-bottom:4px; }
+.edu-uni { font-size:.76rem; color:rgba(255,255,255,.6); margin-bottom:12px; }
+.edu-grade-box { background:rgba(201,168,76,.15); border:1px solid rgba(201,168,76,.3); border-radius:8px; padding:9px 13px; margin-bottom:10px; }
+.edu-gl { font-size:.62rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:1.5px; }
+.edu-gv { font-size:.88rem; font-weight:700; color:var(--gold); margin-top:2px; }
+.edu-note { font-size:.75rem; color:rgba(255,255,255,.6); line-height:1.5; }
+.sw-block { display:flex; flex-direction:column; gap:14px; }
+.sw-group { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:13px 15px; }
+.sw-lbl { font-size:.62rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; margin-bottom:7px; }
+.sw-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.sw-tag { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); color:rgba(255,255,255,.8); font-size:.7rem; padding:3px 9px; border-radius:4px; font-weight:500; }
+
+/* CONTACT */
+#contact {
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy));
+  position:relative; overflow:hidden; text-align:center;
+}
+.contact-inner { position:relative; z-index:2; }
+.contact-tag { font-size:.75rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:4px; margin-bottom:14px; }
+.contact-h { font-size:2.6rem; font-weight:800; color:var(--white); line-height:1.2; margin-bottom:8px; }
+.contact-h span { color:var(--gold); }
+.contact-sub { font-size:.95rem; color:rgba(255,255,255,.6); margin-bottom:40px; }
+.li-banner {
+  background:linear-gradient(135deg,#0077B5,#004d77);
+  border-radius:12px; padding:18px 26px;
+  display:flex; align-items:center; gap:18px;
+  max-width:680px; margin:0 auto 30px;
+  text-decoration:none; transition:all .3s;
+  border:1px solid rgba(255,255,255,.15);
+}
+.li-banner:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,119,181,.4); }
+.li-icon { font-size:1.8rem; color:white; flex-shrink:0; }
+.li-lbl { font-size:.65rem; font-weight:700; color:rgba(255,255,255,.7); text-transform:uppercase; letter-spacing:2px; margin-bottom:2px; }
+.li-url { font-size:.92rem; font-weight:700; color:white; }
+.contact-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-width:880px; margin:0 auto 30px; }
+.contact-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:20px 14px; transition:all .3s; text-decoration:none; display:block; }
+.contact-card:hover { background:rgba(201,168,76,.1); border-color:rgba(201,168,76,.4); transform:translateY(-3px); }
+.cc-icon { font-size:1.4rem; margin-bottom:8px; display:block; }
+.cc-lbl { font-size:.62rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:3px; }
+.cc-val { font-size:.75rem; color:rgba(255,255,255,.8); word-break:break-all; line-height:1.4; }
+.open-box { background:rgba(201,168,76,.1); border:1.5px solid rgba(201,168,76,.4); border-radius:12px; padding:18px 28px; max-width:680px; margin:0 auto 30px; }
+.open-lbl { font-size:.65rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:2px; margin-bottom:9px; }
+.open-tags { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
+.open-tag { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.85); font-size:.77rem; padding:4px 13px; border-radius:20px; }
+.contact-foot { font-size:.72rem; color:rgba(255,255,255,.28); letter-spacing:1px; }
+
+/* PRINT FAB */
+.print-fab {
+  position:fixed; bottom:28px; right:28px; z-index:2000;
+  background:var(--gold); color:var(--navy); border:none;
+  border-radius:50px; padding:13px 22px;
+  font-size:.82rem; font-weight:700; cursor:pointer;
+  box-shadow:0 6px 22px rgba(201,168,76,.4);
+  display:flex; align-items:center; gap:7px; transition:all .3s;
+}
+.print-fab:hover { background:var(--gold-light); transform:translateY(-3px); }
+
+/* ── PRINT CSS ── */
+@media print {
+  @page {
+    size:A4 landscape;
+    margin:8mm;
+  }
+  nav, .print-fab, .scroll-ind { display:none !important; }
+  body { background:white !important; }
+  .section, .deep-dive-section {
+    min-height:auto !important;
+    padding:20px !important;
+    page-break-after:always;
+    page-break-inside:avoid;
+  }
+  * {
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+  }
+  .hero-content { grid-template-columns:1fr 200px !important; gap:20px !important; }
+  .hero-name { font-size:2.4rem !important; }
+  .metrics-grid { grid-template-columns:repeat(5,1fr) !important; }
+  .proj-grid { grid-template-columns:repeat(3,1fr) !important; }
+  .exp-grid { grid-template-columns:repeat(3,1fr) !important; }
+  .dd-grid { grid-template-columns:260px 1fr !important; gap:20px !important; }
+  .pmc-h-grid { grid-template-columns:1fr 1fr !important; }
+  .pkg-grid { grid-template-columns:repeat(3,1fr) !important; }
+}
+
+@media (max-width:900px) {
+  .hero-content { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .metrics-grid { grid-template-columns:repeat(3,1fr); }
+  .proj-grid { grid-template-columns:1fr; }
+  .exp-grid { grid-template-columns:1fr 1fr; }
+  .dd-grid, .dd-grid.reverse { grid-template-columns:1fr; }
+  .cred-grid { grid-template-columns:1fr; }
+  .contact-cards { grid-template-columns:repeat(2,1fr); }
+  .pmc-role-items { grid-template-columns:1fr; }
+  .pmc-h-grid { grid-template-columns:1fr; }
+  nav { padding:0 14px; }
+  .nav-links { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ahmed <span>Shehata</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#metrics">Impact</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#dd-ellisdon">EllisDon</a></li>
+    <li><a href="#dd-kaia">KAIA</a></li>
+    <li><a href="#dd-defense">Defense</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="section" id="hero">
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">&#9679; Open to Senior PMC Opportunities — Riyadh &amp; GCC</div>
+      <h1 class="hero-name">Ahmed<br>Mahmoud<br><span>Shehata</span></h1>
+      <p class="hero-title">
+        <strong>Design Manager (PMC)</strong> &nbsp;·&nbsp; Senior Structural Engineer<br>
+        <strong>Client Representative</strong> &nbsp;·&nbsp; PMP® &nbsp;·&nbsp; SCE Registered
+      </p>
+      <div class="hero-divider"></div>
+      <p class="hero-summary">
+        PMC Design Manager with 19 years delivering national strategic programs across aviation,
+        defense, entertainment, and infrastructure in Saudi Arabia. Trusted on government-led
+        programs of national significance — providing design governance, structural authority,
+        and full PMC delivery from Concept through IFC and into construction.
+      </p>
+
+      <!-- PMC ROLE BOX -->
+      <div class="pmc-role-box">
+        <div class="pmc-role-label">&#9632; What I Do as PMC Design Manager</div>
+        <div class="pmc-role-items">
+          <div class="pmc-role-item">Lead design governance &amp; stage-gate progression</div>
+          <div class="pmc-role-item">Manage &amp; challenge Tier-1 consultants</div>
+          <div class="pmc-role-item">Drive Concept → SD → DD → IFC delivery</div>
+          <div class="pmc-role-item">Coordinate multidisciplinary packages</div>
+          <div class="pmc-role-item">Represent client at technical level</div>
+          <div class="pmc-role-item">Protect programme, cost &amp; quality</div>
+          <div class="pmc-role-item">Manage design risk registers</div>
+          <div class="pmc-role-item">Support RFIs, variations &amp; claims</div>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <button class="btn btn-gold" onclick="window.print()">&#8595; Download PDF</button>
+        <a href="#dd-ellisdon" class="btn btn-outline">&#9654; Current Role</a>
+        <a href="#contact" class="btn btn-outline">&#9993; Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-photo">&#128100;</div>
+      <div class="hero-chips">
+        <div class="chip">&#128205; Riyadh, Saudi Arabia</div>
+        <div class="chip">&#128222; +966 581 519 816</div>
+        <div class="chip">
+          <a href="https://www.linkedin.com/in/ahmed-m-shehata-" target="_blank">
+            &#128279; LinkedIn Profile
+          </a>
+        </div>
+        <div class="chip"><strong>Iqama:</strong> Transferable</div>
+        <div class="chip"><strong>Nationality:</strong> Egyptian</div>
+        <div class="chip"><strong>PMP®</strong> No. 3769932</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span>Scroll to explore</span><span>&#8595;</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     METRICS
+══════════════════════════════════════ -->
+<section class="section" id="metrics">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Career Impact</span>
+      <h2 class="section-title">The Numbers That Define <span>My Career</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-num">19</span>
+        <span class="metric-lbl">Years Experience in Saudi Arabia</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">$20B+</span>
+        <span class="metric-lbl">Programme Value Delivered</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">SAR 27B+</span>
+        <span class="metric-lbl">Largest Single Project</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">15+</span>
+        <span class="metric-lbl">Major Design Packages Managed</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-num">PMP®</span>
+        <span class="metric-lbl">PMI Certified · SCE Registered</span>
+      </div>
+    </div>
+    <div class="sectors-bar">
+      <span class="sectors-lbl">Sectors:</span>
+      <span class="sector-tag">&#9992; Aviation</span>
+      <span class="sector-tag">&#128737; Defense</span>
+      <span class="sector-tag">&#127959; Infrastructure</span>
+      <span class="sector-tag">&#127917; Entertainment</span>
+      <span class="sector-tag">&#128643; Transit</span>
+      <span class="sector-tag">&#127979; Education</span>
+      <span class="sector-tag">&#9889; Utilities</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TIMELINE
+══════════════════════════════════════ -->
+<section class="section" id="timeline">
+  <div class="section-inner">
+    <div class="tl-header">
+      <span class="section-label">Career Journey</span>
+      <h2 class="section-title white">19 Years of Progressive Leadership</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tl-wrapper">
+      <div class="tl-line"></div>
+      <div class="tl-items">
+
+        <div class="tl-item">
+          <div class="tl-card" style="grid-column:1;text-align:right;padding-right:32px;">
+            <div class="tl-year">2007 — 2008</div>
+            <div class="tl-co">EC Misr</div>
+            <div class="tl-role">Structural Design Engineer</div>
+            <div class="tl-proj">Dubai Metro — Red &amp; Green Lines</div>
+            <div class="tl-val">RTA Dubai</div>
+          </div>
+          <div class="tl-dot-col" style="grid-column:2;"><div class="tl-dot">&#128643;</div></div>
+          <div style="grid-column:3;"></div>
+        </div>
+
+        <div class="tl-item">
+          <div style="grid-column:1;"></div>
+          <div class="tl-dot-col" style="grid-column:2;"><div class="tl-dot">&#127959;</div></div>
+          <div class="tl-card" style="grid-column:3;padding-left:32px;">
+            <div class="tl-year">2008 — 2013</div>
+            <div class="tl-co">Dar Al-Handasah — Cairo</div>
+            <div class="tl-role">Structural Design Engineer</div>
+            <div class="tl-proj">Princess Nourah · Makkah · Hurghada · Dakar</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-card" style="grid-column:1;text-align:right;padding-right:32px;">
+            <div class="tl-year">2013 — 2020</div>
+            <div class="tl-co">Dar Al-Handasah — KAIA</div>
+            <div class="tl-role">Senior Civil &amp; Structural Engineer</div>
+            <div class="tl-proj">King Abdulaziz International Airport</div>
+            <div class="tl-val">SAR 27B+ · GACA · 7 Years</div>
+          </div>
+          <div class="tl-dot-col" style="grid-column:2;"><div class="tl-dot">&#9992;</div></div>
+          <div style="grid-column:3;"></div>
+        </div>
+
+        <div class="tl-item">
+          <div style="grid-column:1;"></div>
+          <div class="tl-dot-col" style="grid-column:2;"><div class="tl-dot">&#128737;</div></div>
+          <div class="tl-card" style="grid-column:3;padding-left:32px;">
+            <div class="tl-year">2020 — 2024</div>
+            <div class="tl-co">Dar Al-Handasah — Defense</div>
+            <div class="tl-role">Senior Civil &amp; Structural Engineer</div>
+            <div class="tl-proj">King Salman Military Air Base</div>
+            <div class="tl-val">Ministry of Defense · RSAF</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-card current" style="grid-column:1;text-align:right;padding-right:32px;">
+            <div class="tl-year">2024 — PRESENT</div>
+            <div class="tl-co">EllisDon Corporation — PMC</div>
+            <div class="tl-role">Package Design Manager / Client Representative</div>
+            <div class="tl-proj">Al Kharj Entertainment Complex</div>
+            <div class="tl-val">SAR 1.3B · SEVEN · 160,000 m²</div>
+          </div>
+          <div class="tl-dot-col" style="grid-column:2;"><div class="tl-dot now">&#9733;</div></div>
+          <div style="grid-column:3;"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PROJECTS OVERVIEW
+══════════════════════════════════════ -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Project Portfolio</span>
+      <h2 class="section-title">Signature Projects — <span>$20B+ Delivered</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card c-navy">
+        <span class="proj-icon">&#9992;</span>
+        <div class="proj-name">King Abdulaziz International Airport</div>
+        <div class="proj-val gold">SAR 27B+</div>
+        <div class="proj-client">GACA · 7 Years · Jeddah</div>
+        <div class="proj-div"></div>
+        <div class="proj-detail">670,000 m² Passenger Terminal<br>136m ATC Tower · Railway Station<br>Utility Tunnels · Airside Facilities<br>15+ Major Design Packages</div>
+        <div class="proj-badge">Aviation Mega-Project</div>
+      </div>
+      <div class="proj-card c-blue">
+        <span class="proj-icon">&#128737;</span>
+        <div class="proj-name">King Salman Military Air Base</div>
+        <div class="proj-val gold">Strategic</div>
+        <div class="proj-client">Ministry of Defense · RSAF · 4 Years</div>
+        <div class="proj-div"></div>
+        <div class="proj-detail">National Defense Infrastructure<br>Long-Span Aircraft Hangars<br>Critical Utility Infrastructure<br>Govt &amp; Leadership Oversight</div>
+        <div class="proj-badge">Defense Infrastructure</div>
+      </div>
+      <div class="proj-card c-gold">
+        <span class="proj-icon">&#127917;</span>
+        <div class="proj-name">Al Kharj Entertainment Complex</div>
+        <div class="proj-val navy">SAR 1.3B</div>
+        <div class="proj-client">SEVEN · EllisDon PMC · Current</div>
+        <div class="proj-div dk"></div>
+        <div class="proj-detail" style="color:var(--navy);">160,000 m² Entertainment Development<br>Multi-Package PMC Delivery<br>E-Karting · Environmental Park<br>Concept through IFC</div>
+        <div class="proj-badge dk">Current Role — PMC</div>
+      </div>
+    </div>
+    <div class="also-bar">
+      <span class="also-lbl">Also Delivered:</span>
+      <span class="also-item"><span class="also-dot"></span>Princess Nourah University (KSA)</span>
+      <span class="also-item"><span class="also-dot"></span>Makkah Haram Utility Plant &amp; Tunnels</span>
+      <span class="also-item"><span class="also-dot"></span>Hurghada International Airport</span>
+      <span class="also-item"><span class="also-dot"></span>Dakar International Airport</span>
+      <span class="also-item"><span class="also-dot"></span>Dubai Metro Red &amp; Green Lines</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     EXPERTISE
+══════════════════════════════════════ -->
+<section class="section" id="expertise">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Core Capabilities</span>
+      <h2 class="section-title white">What I Bring to <span>Your Programme</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <span class="exp-icon">&#128203;</span>
+        <div class="exp-title">Design Management</div>
+        <ul class="exp-list">
+          <li>Stage-Gate Progression: Concept → IFC</li>
+          <li>Design Review Governance &amp; Action Closure</li>
+          <li>Multi-Package Coordination</li>
+          <li>Design Risk Register Management</li>
+          <li>Executive Progress Reporting</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">&#127959;</span>
+        <div class="exp-title">Structural Authority</div>
+        <ul class="exp-list">
+          <li>SBC · ACI 318 · ASCE 7 Compliance</li>
+          <li>Constructability Reviews</li>
+          <li>Technical Validation &amp; Challenge</li>
+          <li>Long-Span Structure Expertise</li>
+          <li>FEA &amp; Structural Optimization</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">&#128101;</span>
+        <div class="exp-title">PMC Delivery</div>
+        <ul class="exp-list">
+          <li>Client-Side Technical Representation</li>
+          <li>Tier-1 Consultant Challenge &amp; Management</li>
+          <li>Stakeholder Alignment &amp; Workshops</li>
+          <li>Interface &amp; Clash Resolution</li>
+          <li>Design Responsibility Management</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">&#128196;</span>
+        <div class="exp-title">Commercial Support</div>
+        <ul class="exp-list">
+          <li>RFI Technical Evaluation</li>
+          <li>Variation &amp; Scope Assessment</li>
+          <li>Claims Support &amp; Scope Clarity</li>
+          <li>Subcontract Technical Review</li>
+          <li>Design Responsibility Definition</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">&#128187;</span>
+        <div class="exp-title">BIM &amp; Digital</div>
+        <ul class="exp-list">
+          <li>Navisworks Clash Detection</li>
+          <li>BIM 360 Interface Control</li>
+          <li>Revit Model Governance</li>
+          <li>ETABS · SAFE · SAP2000</li>
+          <li>Primavera P6 · Aconex · ACC</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon">&#128200;</span>
+        <div class="exp-title">Value Engineering</div>
+        <ul class="exp-list">
+          <li>Design-to-Budget Optimization</li>
+          <li>Fast-Track Programme Delivery</li>
+          <li>Cost-Performance Assessment</li>
+          <li>Material Efficiency Reviews</li>
+          <li>Construction Methodology Enhancement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DEEP DIVE 1 — ELLISDON (CURRENT)
+══════════════════════════════════════ -->
+<div class="deep-dive-section bg-dark" id="dd-ellisdon">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Project Deep Dive — Current Role</span>
+      <h2 class="section-title white">EllisDon PMC — <span>Al Kharj Entertainment Complex</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="dd-grid">
+      <!-- LEFT PANEL -->
+      <div class="dd-left gold-panel">
+        <div class="dd-company-badge">EllisDon Corporation — PMC</div>
+        <div class="dd-proj-label">Current Role · Feb 2024 – Present</div>
+        <div class="dd-proj-name">Al Kharj Entertainment Complex</div>
+        <div class="dd-val white">SAR 1.3B</div>
+        <div class="dd-client">Saudi Entertainment Ventures (SEVEN)<br>Riyadh, Saudi Arabia</div>
+        <div class="dd-divider"></div>
+        <div class="dd-scope-title white">Project Overview</div>
+        <div class="dd-scope-item"><div class="dd-scope-dot white"></div><div class="dd-scope-text">160,000 m² Mixed Entertainment Development</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot white"></div><div class="dd-scope-text">Multi-Attraction Complex</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot white"></div><div class="dd-scope-text">Multiple Specialist Packages</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot white"></div><div class="dd-scope-text">Concept through IFC Delivery</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot white"></div><div class="dd-scope-text">PMC Framework — EllisDon</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot white"></div><div class="dd-scope-text">Client: SEVEN (Saudi Gov Entity)</div></div>
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div class="dd-right">
+
+        <!-- PMC ROLE HIGHLIGHT -->
+        <div class="pmc-highlight gold-bg">
+          <div class="pmc-h-label">My PMC Design Manager Role</div>
+          <div class="pmc-h-title">Package Design Manager &amp; Client Representative</div>
+          <div class="pmc-h-sub">
+            Embedded within the EllisDon PMC team as the senior design manager and structural authority —
+            acting as the primary technical interface between SEVEN (client), EllisDon PMC, and all
+            design consultants. Responsible for driving design governance, stage-gate delivery, and
+            technical assurance across multiple entertainment attraction packages from Concept to IFC.
+          </div>
+          <div class="pmc-h-grid">
+            <div class="pmc-h-item">
+              <div class="pmc-h-item-icon">&#128203;</div>
+              <div class="pmc-h-item-text">
+                <strong>Stage-Gate Management</strong>
+                Drives 50%, 100%, and IFC submissions — ensuring deliverable completeness and quality
+              </div>
+            </div>
+            <div class="pmc-h-item">
+              <div class="pmc-h-item-icon">&#128101;</div>
+              <div class="pmc-h-item-text">
+                <strong>Client Representation</strong>
+                Primary technical voice for SEVEN — aligning design with client brief and brand intent
+              </div>
+            </div>
+            <div class="pmc-h-item">
+              <div class="pmc-h-item-icon">&#127959;</div>
+              <div class="pmc-h-item-text">
+                <strong>Structural Authority</strong>
+                Senior structural reviewer — validating all structural design against SBC, ACI, ASCE
+              </div>
+            </div>
+            <div class="pmc-h-item">
+              <div class="pmc-h-item-icon">&#128196;</div>
+              <div class="pmc-h-item-text">
+                <strong>Commercial Support</strong>
+                Supports RFIs, variations, and claims with technical grounding and scope clarity
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PACKAGES -->
+        <div>
+          <div class="role-title" style="color:var(--gold);font-size:.65rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">&#9632; Packages Under Management</div>
+          <div class="pkg-grid">
+            <div class="pkg-card active">
+              <div class="pkg-name">E-Karting Attraction Box</div>
+              <div class="pkg-status live">Lead Package</div>
+              <div class="pkg-detail">Stage-gate submissions through Concept, SD, and DD. Chairing design workshops, maintaining review registers, driving IFC readiness</div>
+            </div>
+            <div class="pkg-card">
+              <div class="pkg-name">Environmental Park</div>
+              <div class="pkg-status progress">In Progress</div>
+              <div class="pkg-detail">Managing through Schematic and DD stages. Driving constructability reviews and interface resolution</div>
+            </div>
+            <div class="pkg-card">
+              <div class="pkg-name">Theming — SEEPER</div>
+              <div class="pkg-status progress">Coordination</div>
+              <div class="pkg-detail">Managing specialist theming interfaces — ensuring base-build and theming are defined, tracked and resolved before execution</div>
+            </div>
+            <div class="pkg-card">
+              <div class="pkg-name">Traffic Peer Review</div>
+              <div class="pkg-status live">Systematica</div>
+              <div class="pkg-detail">Driving structured closure of peer review comments — traceable register ensuring full integration into main design</div>
+            </div>
+            <div class="pkg-card">
+              <div class="pkg-name">BIM Coordination</div>
+              <div class="pkg-status progress">Ongoing</div>
+              <div class="pkg-detail">Navisworks and BIM 360 — overseeing clash detection, interface control across all packages</div>
+            </div>
+            <div class="pkg-card">
+              <div class="pkg-name">Design Governance</div>
+              <div class="pkg-status live">All Packages</div>
+              <div class="pkg-detail">Workshops with 20–30 attendees. Design review registers. Comment resolution. Action closure tracking</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KEY RESPONSIBILITIES -->
+        <div class="ach-card" style="flex-direction:column;gap:12px;">
+          <div style="font-size:.65rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:2px;">Key PMC Responsibilities</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="font-size:.78rem;color:#333;display:flex;gap:6px;"><span style="color:var(--gold);">▸</span>Leads design governance across SD, DD, IFC stages providing senior technical direction</div>
+            <div style="font-size:.78rem;color:#333;display:flex;gap:6px;"><span style="color:var(--gold);">▸</span>Maintains design review registers driving comment resolution and action closure</div>
+            <div style="font-size:.78rem;color:#333;display:flex;gap:6px;"><span style="color:var(--gold);">▸</span>Reviews shop drawings, method statements, material submittals for IFC compliance</div>
+            <div style="font-size:.78rem;color:#333;display:flex;gap:6px;"><span style="color:var(--gold);">▸</span>Performs constructability reviews and technical validation (SBC, ACI, ASCE)</div>
+            <div style="font-size:.78rem;color:#333;display:flex;gap:6px;"><span style="color:var(--gold);">▸</span>Manages package-level design risks — identification, mitigation, tracking</div>
+            <div style="font-size:.78rem;color:#333;display:flex;gap:6px;"><span style="color:var(--gold);">▸</span>Produces executive reports covering progress, risks and key decisions</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     DEEP DIVE 2 — KAIA
+══════════════════════════════════════ -->
+<div class="deep-dive-section bg-grey" id="dd-kaia">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Project Deep Dive — Aviation Mega-Project</span>
+      <h2 class="section-title">King Abdulaziz International Airport<br><span>SAR 27B+ · 7 Years · GACA</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="dd-grid">
+      <!-- LEFT -->
+      <div class="dd-left navy">
+        <div class="dd-company-badge">Dar Al-Handasah</div>
+        <div class="dd-proj-label">July 2013 – June 2020</div>
+        <div class="dd-proj-name">King Abdulaziz International Airport</div>
+        <div class="dd-val">SAR 27B+</div>
+        <div class="dd-client">General Authority of Civil Aviation (GACA)<br>Jeddah, Saudi Arabia · 7 Years</div>
+        <div class="dd-divider"></div>
+        <div class="dd-scope-title">Project Scope</div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">670,000 m² Passenger Terminal</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">136m Air Traffic Control Tower</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Railway Station &amp; APM System</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Main Rescue &amp; Firefighting Facility</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Utility Tunnels &amp; Load Centers</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Full Airside Facilities Package</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">15+ Major Design Packages</div></div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="dd-right">
+        <div class="ach-card">
+          <div class="ach-star">&#9733;</div>
+          <div>
+            <span class="ach-num">20,000 m²</span>
+            <div class="ach-desc">Additional retail and APM scope integrated within an 8-week fast-track programme — delivered without programme or quality impact using structural risk control</div>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-star">&#9733;</div>
+          <div>
+            <span class="ach-num">90,000 m²</span>
+            <div class="ach-desc">Long-span space-frame roof structures optimized through advanced FEA and VE — improving constructability and achieving measurable material cost reduction</div>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-star">&#9733;</div>
+          <div>
+            <span class="ach-num">136m Tower</span>
+            <div class="ach-desc">Contributed to ATC Tower structural redesign including Tuned Mass Damper integration for enhanced dynamic wind response and performance optimization</div>
+          </div>
+        </div>
+        <div class="role-box">
+          <div class="role-title">My Role — Structural Coordination &amp; Design Management</div>
+          <div class="role-text">
+            Led structural coordination across all terminal zones, ATC tower, railway station,
+            rescue/firefighting facilities, and airside packages — managing interfaces across
+            15+ major design packages simultaneously across Architecture, MEP, Aviation Systems,
+            and Infrastructure disciplines
+          </div>
+          <div class="disc-tags">
+            <span class="disc-tag">Architecture</span>
+            <span class="disc-tag">MEP</span>
+            <span class="disc-tag">Aviation Systems</span>
+            <span class="disc-tag">Infrastructure</span>
+            <span class="disc-tag">Civil</span>
+            <span class="disc-tag">Structural</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     DEEP DIVE 3 — DEFENSE
+══════════════════════════════════════ -->
+<div class="deep-dive-section bg-navy" id="dd-defense">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Project Deep Dive — National Defense</span>
+      <h2 class="section-title white">King Salman Military Air Base<br><span>Strategic National Program · Ministry of Defense</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="dd-grid reverse">
+      <!-- RIGHT becomes visual left in reverse layout -->
+      <div class="dd-right">
+        <div class="pmc-highlight">
+          <div class="pmc-h-label">My Role on This Program</div>
+          <div class="pmc-h-title">Senior Civil &amp; Structural Engineer — Design Management &amp; Site Supervision</div>
+          <div class="pmc-h-sub">
+            Delivered senior technical oversight and design governance for one of Saudi Arabia's most
+            strategically sensitive national defense infrastructure programs — operating under direct
+            government and Royal Saudi Air Force leadership oversight where technical integrity
+            and delivery certainty were non-negotiable.
+          </div>
+          <div class="pmc-h-grid">
+            <div class="pmc-h-item">
+              <div class="pmc-h-item-icon">&#128737;</div>
+              <div class="pmc-h-item-text">
+                <strong>Design Governance</strong>
+                Led DD and IFC design reviews against SBC, ACI, UBC, and Saudi defense standards
+              </div>
+            </div>
+            <div class="pmc-h-item">
+              <div class="pmc-h-item-icon">&#128101;</div>
+              <div class="pmc-h-item-text">
+                <strong>Consultant Management</strong>
+                Managed and challenged Tier-1 consultants through evidence-based technical review
+              </div>
+            </div>
+            <div class="pmc-h-item">
+              <div class="pmc-h-item-icon">&#128203;</div>
+              <div class="pmc-h-item-text">
+                <strong>QA/QC Governance</strong>
+                Acted as senior QA/QC gate — constructability reviews before and during construction
+              </div>
+            </div>
+            <div class="pmc-h-item">
+              <div class="pmc-h-item-icon">&#127959;</div>
+              <div class="pmc-h-item-text">
+                <strong>Risk Mitigation</strong>
+                Led risk strategies for hangars, critical utilities, and water infrastructure
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ach-card navy-card">
+          <div class="ach-star">&#128737;</div>
+          <div>
+            <span class="ach-num white">Hangars</span>
+            <div class="ach-desc light">Led risk mitigation strategies for long-span aircraft hangars — addressing constructability constraints, structural sequencing, and material efficiency</div>
+          </div>
+        </div>
+        <div class="ach-card navy-card">
+          <div class="ach-star">&#9889;</div>
+          <div>
+            <span class="ach-num white">Critical Utilities</span>
+            <div class="ach-desc light">Delivered design governance for critical utility infrastructure and large water storage structures — ensuring defense-grade compliance and operational resilience</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEFT PANEL (shown right in reverse) -->
+      <div class="dd-left blue">
+        <div class="dd-company-badge">Dar Al-Handasah</div>
+        <div class="dd-proj-label">June 2020 – January 2024</div>
+        <div class="dd-proj-name">King Salman Military Air Base</div>
+        <div class="dd-val">Strategic</div>
+        <div class="dd-client">Ministry of Defense<br>Royal Saudi Air Force · Riyadh</div>
+        <div class="dd-divider"></div>
+        <div class="dd-scope-title">Program Characteristics</div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">National Strategic Defense Program</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Direct Govt &amp; Leadership Oversight</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Long-Span Aircraft Hangars</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Critical Utility Infrastructure</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Water Storage Structures</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Saudi Defense Design Standards</div></div>
+        <div class="dd-scope-item"><div class="dd-scope-dot"></div><div class="dd-scope-text">Airbase Operational Infrastructure</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CREDENTIALS
+══════════════════════════════════════ -->
+<section class="section" id="credentials">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Professional Standing</span>
+      <h2 class="section-title white">Credentials &amp; <span>Technical Skills</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="cred-grid">
+      <div class="cert-cards">
+        <h3 style="color:var(--gold);font-size:.68rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">Certifications</h3>
+        <div class="cert-card">
+          <div class="cert-badge">PMP®</div>
+          <div><div class="cert-name">Project Management Professional</div><div class="cert-det">PMI · No. 3769932 · 2024–2027</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">SCE</div>
+          <div><div class="cert-name">Professional Engineer — Registered</div><div class="cert-det">Saudi Council of Engineers</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">ICE</div>
+          <div><div class="cert-name">Advanced Training</div><div class="cert-det">Contracts · Sustainability · Risk</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">EES</div>
+          <div><div class="cert-name">Egyptian Engineers Syndicate</div><div class="cert-det">Registered Member</div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:var(--gold);font-size:.68rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">Education</h3>
+        <div class="edu-card">
+          <div style="font-size:1.8rem;margin-bottom:10px;">&#127979;</div>
+          <div class="edu-deg">B.Sc. Civil &amp; Structural Engineering</div>
+          <div class="edu-uni">Benha University, Egypt · 2006</div>
+          <div class="edu-grade-box">
+            <div class="edu-gl">Academic Standing</div>
+            <div class="edu-gv">Excellent — 1st in Graduating Class</div>
+          </div>
+          <div class="edu-note">&#127942; Teaching Assistantship Award (2007–2011)<br>Structural Analysis · Concrete Testing · Geotechnical</div>
+        </div>
+      </div>
+      <div class="sw-block">
+        <h3 style="color:var(--gold);font-size:.68rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">Software &amp; Tools</h3>
+        <div class="sw-group">
+          <div class="sw-lbl">Structural Analysis</div>
+          <div class="sw-tags"><span class="sw-tag">ETABS</span><span class="sw-tag">SAFE</span><span class="sw-tag">SAP2000</span><span class="sw-tag">PLAXIS 2D/3D</span><span class="sw-tag">Prokon</span><span class="sw-tag">PCA Column</span></div>
+        </div>
+        <div class="sw-group">
+          <div class="sw-lbl">BIM &amp; Design</div>
+          <div class="sw-tags"><span class="sw-tag">Revit</span><span class="sw-tag">Navisworks</span><span class="sw-tag">BIM 360</span><span class="sw-tag">AutoCAD</span></div>
+        </div>
+        <div class="sw-group">
+          <div class="sw-lbl">Project Controls</div>
+          <div class="sw-tags"><span class="sw-tag">Primavera P6</span><span class="sw-tag">Aconex</span><span class="sw-tag">ACC</span><span class="sw-tag">MS Office</span></div>
+        </div>
+        <div class="sw-group">
+          <div class="sw-lbl">Codes Applied</div>
+          <div class="sw-tags"><span class="sw-tag">SBC</span><span class="sw-tag">ACI 318</span><span class="sw-tag">ASCE 7</span><span class="sw-tag">UBC</span><span class="sw-tag">IBC</span><span class="sw-tag">ASTM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div class="contact-tag">Ready for the Next Challenge</div>
+      <h2 class="contact-h">Let's Build Something <span>Extraordinary Together</span></h2>
+      <p class="contact-sub">Senior PMC Design Manager · Saudi Arabia &amp; GCC</p>
+
+      <a href="https://www.linkedin.com/in/ahmed-m-shehata-" target="_blank" class="li-banner">
+        <div class="li-icon">&#128279;</div>
+        <div>
+          <div class="li-lbl">Connect on LinkedIn</div>
+          <div class="li-url">www.linkedin.com/in/ahmed-m-shehata-</div>
+        </div>
+        <div style="margin-left:auto;color:white;font-size:1.1rem;">&#8594;</div>
+      </a>
+
+      <div class="contact-cards">
+        <a href="tel:+966581519816" class="contact-card">
+          <span class="cc-icon">&#128222;</span>
+          <div class="cc-lbl">Phone</div>
+          <div class="cc-val">+966 581 519 816</div>
+        </a>
+        <a href="mailto:ashehata.arc@outlook.com" class="contact-card">
+          <span class="cc-icon">&#9993;</span>
+          <div class="cc-lbl">Email</div>
+          <div class="cc-val">ashehata.arc@outlook.com</div>
+        </a>
+        <a href="https://www.linkedin.com/in/ahmed-m-shehata-" target="_blank" class="contact-card">
+          <span class="cc-icon">&#128279;</span>
+          <div class="cc-lbl">LinkedIn</div>
+          <div class="cc-val">ahmed-m-shehata-</div>
+        </a>
+        <div class="contact-card">
+          <span class="cc-icon">&#128205;</span>
+          <div class="cc-lbl">Location</div>
+          <div class="cc-val">Riyadh, Saudi Arabia<br>Iqama: Transferable</div>
+        </div>
+      </div>
+
+      <div class="open-box">
+        <div class="open-lbl">Open to Senior Opportunities In</div>
+        <div class="open-tags">
+          <span class="open-tag">Design Manager</span>
+          <span class="open-tag">Senior Design Manager</span>
+          <span class="open-tag">PMC Design Lead</span>
+          <span class="open-tag">Structural Design Manager</span>
+          <span class="open-tag">Technical Manager</span>
+          <span class="open-tag">Giga Projects</span>
+          <span class="open-tag">Aviation</span>
+          <span class="open-tag">Defense</span>
+          <span class="open-tag">Infrastructure</span>
+          <span class="open-tag">Saudi Arabia · GCC</span>
+        </div>
+      </div>
+
+      <div class="contact-foot">
+        Ahmed Mahmoud Shehata · PMC Design Manager · PMP® · SCE Registered · Riyadh 2025
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="print-fab" onclick="window.print()">&#8595; Save as PDF</button>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+const secs=document.querySelectorAll('section,[id]');
+const lks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-120) cur=s.id; });
+  lks.forEach(l=>{ l.style.color=l.getAttribute('href')==='#'+cur?'#C9A84C':''; });
+});
+</script>
+</body>
+</html>
